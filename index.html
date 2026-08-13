@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CryptoYogui — Respira. Invierte. Equilibra.</title>
+<meta name="description" content="CryptoYogui une la disciplina de la meditación con la disciplina del mercado: un método para invertir con calma, claridad y límites conscientes.">
+<meta name="theme-color" content="#14132B">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/logo-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="CryptoYogui — Inversión consciente">
+<meta property="og:description" content="Invierte con la misma calma con la que respiras. Un método que une meditación y mercado.">
+<meta property="og:image" content="https://cryptoyogui.com/og-image.png">
+<meta property="og:url" content="https://cryptoyogui.com/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CryptoYogui — Inversión consciente">
+<meta name="twitter:description" content="Invierte con la misma calma con la que respiras.">
+<meta name="twitter:image" content="https://cryptoyogui.com/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #14132B;
+    --ink-2: #1D1B3E;
+    --gold: #D4A857;
+    --sage: #8CA891;
+    --rose: #C97B84;
+    --bone: #F2EDE4;
+    --bone-dim: rgba(242,237,228,0.62);
+    --line: rgba(242,237,228,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  [hidden]{display:none !important;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold);color:var(--ink);}
+
+  .display{font-family:'Fraunces',serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  a{color:inherit;text-decoration:none;}
+  button{font:inherit;color:inherit;}
+
+  /* accessibility */
+  .skip-link{
+    position:absolute; left:-999px; top:0; z-index:200;
+    background:var(--gold); color:var(--ink); padding:12px 20px;
+    border-radius:0 0 10px 0; font-size:0.85rem; font-weight:600;
+  }
+  .skip-link:focus{left:0;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:4px;}
+
+  /* scroll progress */
+  .progress-bar{
+    position:fixed; top:0; left:0; height:3px; width:0%; z-index:90;
+    background:linear-gradient(90deg,var(--rose),var(--gold),var(--sage));
+    transition:width .1s linear;
+  }
+
+  /* subtle background texture: slow drifting radial glow */
+  .glow{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(60% 45% at 20% 15%, rgba(140,168,145,0.10), transparent 60%),
+      radial-gradient(50% 40% at 85% 75%, rgba(212,168,87,0.09), transparent 60%);
+  }
+
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:70;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 6vw;
+    backdrop-filter:blur(8px);
+    background:linear-gradient(to bottom, rgba(20,19,43,0.85), transparent);
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .logo-mark{display:block; border-radius:50%; flex-shrink:0;}
+  .logo{
+    font-family:'Fraunces',serif; font-weight:500; font-size:1.15rem;
+    letter-spacing:0.01em;
+  }
+  .logo em{font-style:italic; color:var(--gold);}
+  nav{display:flex; gap:2.4rem; font-size:0.88rem; color:var(--bone-dim);}
+  nav a:hover{color:var(--bone);}
+  .header-actions{display:flex; align-items:center; gap:16px;}
+  .nav-cta{
+    border:1px solid var(--line); padding:9px 20px; border-radius:999px;
+    color:var(--bone); font-size:0.82rem; background:none; cursor:pointer;
+  }
+  .nav-cta:hover{border-color:var(--gold); color:var(--gold);}
+
+  .menu-btn{
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:34px; height:34px; background:none; border:0; cursor:pointer; padding:0;
+  }
+  .menu-btn span{display:block; width:100%; height:1.5px; background:var(--bone); transition:transform .25s ease, opacity .25s ease;}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0;}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+  .mobile-nav{
+    position:fixed; inset:0; z-index:60; background:var(--ink);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px;
+    opacity:0; visibility:hidden; transform:translateY(-14px);
+    transition:opacity .3s ease, transform .3s ease, visibility .3s;
+  }
+  .mobile-nav.open{opacity:1; visibility:visible; transform:translateY(0);}
+  .mobile-nav a{font-family:'Fraunces',serif; font-size:1.6rem;}
+
+  /* HERO */
+  .hero{
+    position:relative; z-index:1;
+    min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:120px 6vw 60px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem; letter-spacing:0.18em;
+    text-transform:uppercase; color:var(--sage); margin-bottom:28px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before, .eyebrow::after{content:''; width:24px; height:1px; background:var(--sage); opacity:0.5;}
+
+  h1{
+    font-family:'Fraunces',serif; font-weight:400; font-style:normal;
+    font-size:clamp(2.6rem, 6.2vw, 5.4rem);
+    line-height:1.03; letter-spacing:-0.01em;
+    max-width:16ch;
+  }
+  h1 .it{font-style:italic; font-weight:300; color:var(--gold);}
+
+  .sub{
+    margin-top:26px; max-width:46ch; font-size:1.05rem; line-height:1.6;
+    color:var(--bone-dim); font-weight:400;
+  }
+
+  .cta-row{margin-top:44px; display:flex; gap:16px; flex-wrap:wrap; justify-content:center;}
+  .btn{
+    padding:15px 30px; border-radius:999px; font-size:0.92rem; font-weight:500;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .2s ease;
+    border:0; cursor:pointer;
+  }
+  .btn-primary{background:var(--gold); color:var(--ink);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line); color:var(--bone); background:none;}
+  .btn-ghost:hover{border-color:var(--bone-dim); transform:translateY(-2px);}
+
+  .trust-line{
+    margin-top:22px; font-family:'JetBrains Mono',monospace; font-size:0.7rem;
+    letter-spacing:0.08em; color:var(--bone-dim); opacity:0.8;
+  }
+
+  /* SIGNATURE: breath candle ring */
+  .practice{
+    position:relative; z-index:1;
+    margin:20px auto 0; width:min(320px, 60vw); aspect-ratio:1/1;
+  }
+  .ring{
+    position:absolute; inset:0; border-radius:50%;
+    border:1px solid var(--line);
+  }
+  .ring.r2{inset:22px; opacity:0.6;}
+  .breath-core{
+    position:absolute; inset:0; margin:auto; width:46%; height:46%;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, rgba(212,168,87,0.35), rgba(140,168,145,0.18) 60%, transparent 75%);
+    animation:breathe 19s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%{transform:scale(0.72);}
+    21%{transform:scale(1.08);}      /* inhale 4s of 19s cycle */
+    58%{transform:scale(1.08);}      /* hold 7s */
+    100%{transform:scale(0.72);}     /* exhale 8s */
+  }
+  .breath-label{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    flex-direction:column; text-align:center;
+  }
+  .breath-word{
+    font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--bone-dim);
+  }
+  .breath-tick{
+    font-family:'Fraunces',serif; font-style:italic; font-size:1rem; color:var(--gold); margin-top:4px;
+  }
+
+  .candles{
+    position:absolute; bottom:-6px; left:50%; transform:translateX(-50%);
+    display:flex; align-items:flex-end; gap:5px; height:34px;
+  }
+  .candle{width:4px; border-radius:2px; background:var(--sage); opacity:0.85;}
+  .candle.down{background:var(--rose);}
+
+  section{position:relative; z-index:1; padding:120px 6vw;}
+  .section-head{max-width:640px; margin:0 auto 64px; text-align:center;}
+  .kicker{
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--rose);
+  }
+  h2{
+    font-family:'Fraunces',serif; font-weight:400; font-size:clamp(1.9rem,3.4vw,2.7rem);
+    margin-top:14px; line-height:1.15;
+  }
+  h2 .it{font-style:italic; color:var(--sage);}
+
+  /* FOUR PILLARS */
+  .pillars{
+    max-width:1200px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:20px; overflow:hidden;
+  }
+  .pillar{background:var(--ink); padding:40px 30px; position:relative; overflow:hidden;}
+  .pillar-wm{position:absolute; top:18px; right:16px; width:32px; height:32px; opacity:0.1; pointer-events:none;}
+  .pillar-mark{
+    font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--gold); opacity:0.8;
+  }
+  .pillar h3{
+    font-family:'Fraunces',serif; font-weight:500; font-size:1.3rem; margin:18px 0 12px;
+  }
+  .pillar p{color:var(--bone-dim); font-size:0.92rem; line-height:1.65;}
+
+  /* CALM GAUGE */
+  .gauge-wrap{max-width:360px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:14px;}
+  .gauge{position:relative; width:260px; height:150px;}
+  .gauge svg{width:100%; height:100%; display:block;}
+  .gauge-needle{
+    position:absolute; left:50%; bottom:14px; width:3px; height:88px;
+    background:var(--bone); border-radius:2px; transform-origin:bottom center;
+    transform:translateX(-50%) rotate(0deg);
+    transition:transform .7s cubic-bezier(.4,0,.2,1);
+  }
+  .gauge-needle::after{
+    content:''; position:absolute; left:50%; bottom:-6px; width:12px; height:12px;
+    background:var(--bone); border-radius:50%; transform:translateX(-50%);
+  }
+  .gauge-readout{text-align:center;}
+  .gauge-value{font-family:'Fraunces',serif; font-size:2.4rem; color:var(--gold); line-height:1;}
+  .gauge-zone{
+    font-family:'JetBrains Mono',monospace; font-size:0.76rem; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--bone-dim); margin-top:6px;
+  }
+  .gauge-note{max-width:42ch; text-align:center; font-size:0.8rem; color:var(--bone-dim); line-height:1.5;}
+
+  /* RHYTHM STRIP (market x practice) */
+  .rhythm{
+    max-width:900px; margin:0 auto; text-align:center; position:relative;
+  }
+  .rhythm-wm{
+    position:absolute; top:50%; left:50%; width:380px; height:380px;
+    transform:translate(-50%,-50%); opacity:0.05; pointer-events:none; z-index:-1;
+  }
+  .rhythm-quote{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:300;
+    font-size:clamp(1.4rem, 2.6vw, 2.1rem); line-height:1.5; color:var(--bone);
+  }
+  .rhythm-quote .mark{color:var(--gold); font-style:normal;}
+  .rhythm-attrib{
+    margin-top:26px; font-family:'JetBrains Mono',monospace; font-size:0.75rem;
+    letter-spacing:0.1em; color:var(--bone-dim); text-transform:uppercase;
+  }
+
+  .manifesto{
+    max-width:640px; margin:64px auto 0; display:flex; flex-direction:column; gap:22px;
+  }
+  .manifesto-item{display:flex; gap:20px; align-items:baseline;}
+  .manifesto-num{
+    font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:var(--gold); flex-shrink:0;
+  }
+  .manifesto-item p{font-family:'Fraunces',serif; font-size:1.15rem; color:var(--bone); line-height:1.5;}
+
+  /* FAQ */
+  .faq{max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:18px; overflow:hidden;}
+  .faq-item{background:var(--ink);}
+  .faq-q{
+    width:100%; display:flex; justify-content:space-between; align-items:center; gap:20px;
+    padding:26px 30px; background:none; border:0; text-align:left; cursor:pointer;
+    font-family:'Fraunces',serif; font-size:1.08rem; color:var(--bone);
+  }
+  .faq-icon{
+    font-family:'JetBrains Mono',monospace; font-size:1.1rem; color:var(--gold);
+    transition:transform .3s ease; flex-shrink:0;
+  }
+  .faq-q[aria-expanded="true"] .faq-icon{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .faq-a p{padding:0 30px 26px; color:var(--bone-dim); font-size:0.94rem; line-height:1.65; max-width:60ch;}
+
+  /* PATH / offerings — parallel tracks */
+  .tracks{max-width:920px; margin:0 auto; display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:18px; overflow:hidden;}
+  .track{
+    background:var(--ink); padding:30px 32px; display:flex; align-items:center; justify-content:space-between; gap:24px;
+    flex-wrap:wrap;
+  }
+  .track-left{display:flex; align-items:center; gap:20px;}
+  .track-dot{width:10px; height:10px; border-radius:50%; flex-shrink:0;}
+  .track-dot.g{background:var(--gold);}
+  .track-dot.s{background:var(--sage);}
+  .track-dot.r{background:var(--rose);}
+  .track h4{font-family:'Fraunces',serif; font-weight:500; font-size:1.15rem;}
+  .track p{color:var(--bone-dim); font-size:0.88rem; margin-top:4px; max-width:38ch;}
+  .track-tag{
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--bone-dim);
+    border:1px solid var(--line); padding:6px 14px; border-radius:999px; white-space:nowrap;
+    background:none;
+  }
+  button.track-tag{cursor:pointer;}
+  button.track-tag:hover{border-color:var(--gold); color:var(--gold);}
+
+  .disclaimer{
+    max-width:56ch; margin:48px auto 0; text-align:center; font-size:0.76rem;
+    color:var(--bone-dim); opacity:0.75; line-height:1.6;
+  }
+
+  /* FINAL CTA */
+  .final{
+    text-align:center; padding-bottom:160px;
+  }
+  .final h2{max-width:18ch; margin-left:auto; margin-right:auto;}
+  .final .sub{margin-left:auto; margin-right:auto;}
+
+  footer{
+    position:relative; z-index:1;
+    border-top:1px solid var(--line);
+    padding:56px 6vw 40px;
+    display:flex; flex-direction:column; gap:36px;
+    font-size:0.8rem; color:var(--bone-dim);
+  }
+  .footer-top{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:32px;}
+  .footer-brand{display:flex; flex-direction:column; gap:14px; max-width:320px;}
+  .footer-brand .brand{gap:10px;}
+  .footer-brand p{font-size:0.85rem; line-height:1.6;}
+  .footer-nav{display:flex; gap:2.6rem; flex-wrap:wrap;}
+  .footer-nav div{display:flex; flex-direction:column; gap:10px;}
+  .footer-nav span{font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--rose); margin-bottom:4px;}
+  .footer-nav a:hover{color:var(--bone);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+    padding-top:28px; border-top:1px solid var(--line); font-size:0.76rem;
+  }
+
+  /* MODAL — guided breathing */
+  .modal-backdrop{
+    position:fixed; inset:0; z-index:100; background:rgba(10,9,20,0.82);
+    display:flex; align-items:center; justify-content:center; padding:24px;
+    opacity:0; visibility:hidden; transition:opacity .3s ease, visibility .3s;
+  }
+  .modal-backdrop.open{opacity:1; visibility:visible;}
+  .modal{
+    position:relative; background:var(--ink-2); border:1px solid var(--line); border-radius:24px;
+    padding:44px 34px 38px; max-width:420px; width:100%; text-align:center;
+    transform:translateY(14px) scale(0.98); transition:transform .35s ease;
+  }
+  .modal-backdrop.open .modal{transform:translateY(0) scale(1);}
+  .modal-close{
+    position:absolute; top:18px; right:18px; background:none; border:0; color:var(--bone-dim);
+    font-size:1.1rem; cursor:pointer; line-height:1; padding:6px;
+  }
+  .modal-close:hover{color:var(--bone);}
+  .modal-practice{margin-top:26px;}
+  .modal-cycles{
+    margin-top:20px; font-family:'JetBrains Mono',monospace; font-size:0.75rem;
+    letter-spacing:0.1em; color:var(--bone-dim); text-transform:uppercase;
+  }
+  .modal .cta-row{margin-top:26px;}
+
+  @media (max-width:980px){
+    .pillars{grid-template-columns:repeat(2,1fr);}
+  }
+
+  @media (max-width:760px){
+    .pillars{grid-template-columns:1fr;}
+    nav{display:none;}
+    .menu-btn{display:flex;}
+    .track{flex-direction:column; align-items:flex-start;}
+    .footer-top{flex-direction:column;}
+    .footer-nav{gap:2rem;}
+  }
+
+  /* progressive-enhancement scroll reveal (only active once JS confirms support) */
+  .js-reveal-ready .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .js-reveal-ready .reveal.in-view{opacity:1; transform:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    .breath-core{animation:none;}
+    .js-reveal-ready .reveal{opacity:1; transform:none; transition:none;}
+    .gauge-needle{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Saltar al contenido</a>
+<div class="progress-bar" id="progressBar"></div>
+<div class="glow"></div>
+
+<header>
+  <a href="#main" class="brand" aria-label="CryptoYogui — ir al inicio">
+    <img class="logo-mark" src="/logo-icon.png" width="34" height="34" alt="">
+    <span class="logo">crypto<em>yogui</em></span>
+  </a>
+  <nav id="primaryNav">
+    <a href="#practica">La práctica</a>
+    <a href="#filosofia">Filosofía</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="#empieza">Empieza</a>
+  </nav>
+  <div class="header-actions">
+    <button class="nav-cta" type="button" data-open-modal>Practica ahora</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#practica">La práctica</a>
+  <a href="#filosofia">Filosofía</a>
+  <a href="#preguntas">Preguntas</a>
+  <a href="#empieza">Empieza</a>
+</div>
+
+<main id="main">
+
+<section class="hero">
+  <div class="eyebrow">equilibrio antes que apalancamiento</div>
+  <h1>Invierte con la <span class="it">misma calma</span><br>con la que respiras</h1>
+  <p class="sub">CryptoYogui une la disciplina de la meditación con la disciplina del mercado. Un lugar para tomar decisiones financieras sin perder el aliento.</p>
+  <div class="cta-row">
+    <button class="btn btn-primary" type="button" data-open-modal>Empezar mi práctica</button>
+    <a href="#practica" class="btn btn-ghost">Ver cómo funciona</a>
+  </div>
+  <div class="trust-line">sin tarjeta · sin cuenta · solo respira</div>
+
+  <div class="practice">
+    <div class="ring"></div>
+    <div class="ring r2"></div>
+    <div class="breath-core"></div>
+    <div class="breath-label">
+      <div class="breath-word">Inhala · Sostén · Exhala</div>
+      <div class="breath-tick">4 – 7 – 8</div>
+    </div>
+    <div class="candles" id="candleRow"></div>
+  </div>
+</section>
+
+<section id="practica">
+  <div class="section-head reveal">
+    <div class="kicker">Cuatro pilares</div>
+    <h2>No es otra app de trading.<br><span class="it">Es un método.</span></h2>
+  </div>
+  <div class="pillars reveal">
+    <div class="pillar">
+      <img class="pillar-wm" src="/logo-icon.png" alt="" aria-hidden="true">
+      <div class="pillar-mark">respiración</div>
+      <h3>Ritual de apertura</h3>
+      <p>Antes de cada sesión, un ciclo de respiración guiada de 90 segundos. El mercado sigue abierto; tu mente decide cuándo entrar.</p>
+    </div>
+    <div class="pillar">
+      <img class="pillar-wm" src="/logo-icon.png" alt="" aria-hidden="true">
+      <div class="pillar-mark">claridad</div>
+      <h3>Datos sin ruido</h3>
+      <p>Portafolio y velas presentados con la misma quietud visual que un espacio de meditación. Nada parpadea para robarte la atención.</p>
+    </div>
+    <div class="pillar">
+      <img class="pillar-wm" src="/logo-icon.png" alt="" aria-hidden="true">
+      <div class="pillar-mark">disciplina</div>
+      <h3>Límites conscientes</h3>
+      <p>Define tus reglas de entrada y salida en calma, no en pánico. El sistema las recuerda cuando tú las olvidas.</p>
+    </div>
+    <div class="pillar">
+      <img class="pillar-wm" src="/logo-icon.png" alt="" aria-hidden="true">
+      <div class="pillar-mark">registro</div>
+      <h3>Diario de decisiones</h3>
+      <p>Anota por qué entraste y por qué saliste. Con el tiempo, ese patrón te enseña más que cualquier indicador.</p>
+    </div>
+  </div>
+</section>
+
+<section id="calma">
+  <div class="section-head reveal">
+    <div class="kicker">Herramienta conceptual</div>
+    <h2>El mercado también <span class="it">respira</span></h2>
+    <p class="sub" style="margin:20px auto 0;">Antes de decidir, nota en qué estado emocional podría estar el mercado — y en cuál estás tú. Este medidor es una forma de practicar la pausa, no una señal de trading.</p>
+  </div>
+  <div class="gauge-wrap reveal">
+    <div class="gauge">
+      <svg viewBox="0 0 200 110" aria-hidden="true">
+        <defs>
+          <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C97B84"/>
+            <stop offset="50%" stop-color="#D4A857"/>
+            <stop offset="100%" stop-color="#8CA891"/>
+          </linearGradient>
+        </defs>
+        <path d="M10,100 A90,90 0 0 1 190,100" fill="none" stroke="url(#gaugeGrad)" stroke-width="10" stroke-linecap="round"/>
+      </svg>
+      <div class="gauge-needle" id="gaugeNeedle"></div>
+    </div>
+    <div class="gauge-readout" aria-live="polite">
+      <div class="gauge-value" id="gaugeValue">50</div>
+      <div class="gauge-zone" id="gaugeZone">Equilibrio</div>
+    </div>
+    <button class="btn btn-ghost" id="gaugeBtn" type="button">Recalcular calma</button>
+    <p class="gauge-note">Concepto ilustrativo — no refleja datos de mercado en vivo ni constituye asesoría financiera.</p>
+  </div>
+</section>
+
+<section id="filosofia">
+  <div class="rhythm reveal">
+    <img class="rhythm-wm" src="/logo-icon.png" alt="" aria-hidden="true">
+    <p class="rhythm-quote"><span class="mark">"</span>El mercado, como la respiración, tiene un ritmo natural de subida y bajada. La pérdida no está en la caída — está en olvidar que después viene el aire.<span class="mark">"</span></p>
+    <div class="rhythm-attrib">— principio fundacional de cryptoyogui</div>
+  </div>
+  <div class="manifesto reveal">
+    <div class="manifesto-item">
+      <div class="manifesto-num">01</div>
+      <p>Equilibrio antes que apalancamiento.</p>
+    </div>
+    <div class="manifesto-item">
+      <div class="manifesto-num">02</div>
+      <p>La calma es una estrategia, no una excusa.</p>
+    </div>
+    <div class="manifesto-item">
+      <div class="manifesto-num">03</div>
+      <p>Cada ciclo del mercado respira igual que tú: inhala, sostiene, exhala.</p>
+    </div>
+    <div class="manifesto-item">
+      <div class="manifesto-num">04</div>
+      <p>Invertir con atención es invertir con ventaja.</p>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="section-head reveal">
+    <div class="kicker">Antes de empezar</div>
+    <h2>Preguntas <span class="it">frecuentes</span></h2>
+  </div>
+  <div class="faq reveal">
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span>¿CryptoYogui gestiona mi dinero o ejecuta operaciones por mí?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p>No. CryptoYogui es una práctica y un método de acompañamiento, no un gestor de fondos ni un asesor de inversión regulado. Las decisiones — y las llaves de tus activos — siempre son tuyas.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span>¿Necesito experiencia previa en yoga o meditación?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p>Ninguna. El ritual de respiración dura 90 segundos y cualquiera puede empezar hoy, sin esterilla ni suscripción.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span>¿Es lo mismo que un bot de trading automático?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p>Todo lo contrario. Un bot decide por ti sin pausar; CryptoYogui te ayuda a pausar antes de decidir. La velocidad no es el objetivo — la claridad sí.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span>¿Cuándo estará disponible el Portafolio consciente?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p>Está en construcción. Quienes se unan a la lista de espera serán los primeros en probarlo cuando abramos el acceso.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span>¿El Índice de Calma usa datos reales del mercado?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p>Por ahora es un concepto ilustrativo pensado para practicar la idea — no refleja precios en vivo ni constituye asesoría financiera.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="empieza">
+  <div class="section-head reveal">
+    <div class="kicker">Elige tu ritmo</div>
+    <h2>Tres formas de <span class="it">empezar</span></h2>
+  </div>
+  <div class="tracks reveal">
+    <div class="track">
+      <div class="track-left">
+        <div class="track-dot g"></div>
+        <div>
+          <h4>Sesión guiada</h4>
+          <p>Una práctica diaria de 10 minutos antes de revisar tu portafolio.</p>
+        </div>
+      </div>
+      <button class="track-tag" type="button" data-open-modal>empezar · gratis</button>
+    </div>
+    <div class="track">
+      <div class="track-left">
+        <div class="track-dot s"></div>
+        <div>
+          <h4>Portafolio consciente</h4>
+          <p>Seguimiento de tus posiciones con alertas basadas en tus propios límites, no en el pánico del mercado.</p>
+        </div>
+      </div>
+      <div class="track-tag">próximamente</div>
+    </div>
+    <div class="track">
+      <div class="track-left">
+        <div class="track-dot r"></div>
+        <div>
+          <h4>Comunidad</h4>
+          <p>Un espacio para compartir tanto rutinas de respiración como estrategias de largo plazo.</p>
+        </div>
+      </div>
+      <div class="track-tag">lista de espera</div>
+    </div>
+  </div>
+  <p class="disclaimer reveal">CryptoYogui ofrece contenido educativo y una práctica de bienestar aplicada a tus finanzas. No es asesoría financiera, gestión de activos ni una recomendación de inversión.</p>
+</section>
+
+<section class="final">
+  <h2 class="reveal">Tu próxima <span class="it">inhalación</span> puede ser tu mejor decisión de inversión</h2>
+  <p class="sub reveal">Empieza tu práctica guiada ahora mismo — sin registro, sin fricción.</p>
+  <div class="cta-row reveal">
+    <button class="btn btn-primary" type="button" data-open-modal>Empezar mi práctica ahora</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#main" class="brand" aria-label="CryptoYogui — ir al inicio">
+        <img class="logo-mark" src="/logo-icon.png" width="30" height="30" alt="">
+        <span class="logo">crypto<em>yogui</em></span>
+      </a>
+      <p>Un método que une la disciplina de la meditación con la disciplina del mercado.</p>
+    </div>
+    <nav class="footer-nav">
+      <div>
+        <span>Explorar</span>
+        <a href="#practica">La práctica</a>
+        <a href="#filosofia">Filosofía</a>
+        <a href="#calma">Índice de calma</a>
+      </div>
+      <div>
+        <span>Comunidad</span>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#empieza">Empieza</a>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 CryptoYogui. Equilibrio · Disciplina · Claridad.</div>
+    <div>No ofrecemos asesoría financiera ni gestionamos activos de terceros.</div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar práctica">✕</button>
+    <div id="modalTitle" class="kicker">Práctica guiada</div>
+    <div class="practice modal-practice">
+      <div class="ring"></div>
+      <div class="ring r2"></div>
+      <div class="breath-core" id="modalCore"></div>
+      <div class="breath-label">
+        <div class="breath-word" id="modalPhase">Prepárate</div>
+        <div class="breath-tick">4 – 7 – 8</div>
+      </div>
+    </div>
+    <div class="modal-cycles">Ciclos completados: <span id="modalCycleCount">0</span></div>
+    <div class="cta-row">
+      <button class="btn btn-primary" id="modalStart" type="button">Comenzar</button>
+      <button class="btn btn-ghost" id="modalStop" type="button" hidden>Pausar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // generate a small candlestick strip reacting loosely to the breath cycle
+  const row = document.getElementById('candleRow');
+  const heights = [10, 16, 12, 22, 14, 26, 18, 24, 15, 20];
+  heights.forEach((h, i) => {
+    const c = document.createElement('div');
+    c.className = 'candle' + (i % 3 === 0 ? ' down' : '');
+    c.style.height = h + 'px';
+    c.style.animation = `breathe 19s ease-in-out infinite`;
+    c.style.animationDelay = (i * -0.4) + 's';
+    row.appendChild(c);
+  });
+
+  // scroll progress bar
+  const progressBar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = h.scrollHeight > h.clientHeight
+      ? (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100
+      : 0;
+    progressBar.style.width = scrolled + '%';
+  }, { passive: true });
+
+  // progressive-enhancement scroll reveal
+  document.documentElement.classList.add('js-reveal-ready');
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+  }
+
+  // mobile nav
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  function openMenu(){
+    mobileNav.classList.add('open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+  }
+  function closeMenu(){
+    mobileNav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+  menuBtn.addEventListener('click', () => {
+    mobileNav.classList.contains('open') ? closeMenu() : openMenu();
+  });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileNav.classList.contains('open')) closeMenu();
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const answer = btn.nextElementSibling;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.faq-q').forEach(other => {
+        if (other !== btn) {
+          other.setAttribute('aria-expanded', 'false');
+          other.nextElementSibling.style.maxHeight = null;
+        }
+      });
+      if (expanded) {
+        btn.setAttribute('aria-expanded', 'false');
+        answer.style.maxHeight = null;
+      } else {
+        btn.setAttribute('aria-expanded', 'true');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // calm gauge
+  const gaugeNeedle = document.getElementById('gaugeNeedle');
+  const gaugeValue = document.getElementById('gaugeValue');
+  const gaugeZone = document.getElementById('gaugeZone');
+  const gaugeBtn = document.getElementById('gaugeBtn');
+  function setGauge(value){
+    value = Math.max(2, Math.min(98, value));
+    const deg = (value - 50) / 50 * 88;
+    gaugeNeedle.style.transform = `translateX(-50%) rotate(${deg}deg)`;
+    gaugeValue.textContent = Math.round(value);
+    let zone;
+    if (value < 20) zone = 'Pánico';
+    else if (value < 40) zone = 'Ansiedad';
+    else if (value < 60) zone = 'Equilibrio';
+    else if (value < 80) zone = 'Confianza';
+    else zone = 'Euforia';
+    gaugeZone.textContent = zone;
+  }
+  gaugeBtn.addEventListener('click', () => setGauge(Math.random() * 100));
+  setGauge(50);
+
+  // guided breathing modal
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalClose = document.getElementById('modalClose');
+  const modalPhase = document.getElementById('modalPhase');
+  const modalCore = document.getElementById('modalCore');
+  const modalStart = document.getElementById('modalStart');
+  const modalStop = document.getElementById('modalStop');
+  const modalCycleCount = document.getElementById('modalCycleCount');
+
+  let running = false, cycleCount = 0, timerIds = [], lastFocused = null;
+
+  function clearTimers(){ timerIds.forEach(clearTimeout); timerIds = []; }
+
+  function runCycle(){
+    if (!running) return;
+    modalPhase.textContent = 'Inhala';
+    timerIds.push(setTimeout(() => {
+      if (!running) return;
+      modalPhase.textContent = 'Sostén';
+      timerIds.push(setTimeout(() => {
+        if (!running) return;
+        modalPhase.textContent = 'Exhala';
+        timerIds.push(setTimeout(() => {
+          if (!running) return;
+          cycleCount++;
+          modalCycleCount.textContent = cycleCount;
+          runCycle();
+        }, 8000));
+      }, 7000));
+    }, 4000));
+  }
+
+  function startBreathing(){
+    running = true;
+    modalStart.hidden = true;
+    modalStop.hidden = false;
+    modalCore.style.animationPlayState = 'running';
+    runCycle();
+  }
+  function pauseBreathing(){
+    running = false;
+    clearTimers();
+    modalStart.hidden = false;
+    modalStop.hidden = true;
+    modalPhase.textContent = 'En pausa';
+    modalCore.style.animationPlayState = 'paused';
+  }
+  modalStart.addEventListener('click', startBreathing);
+  modalStop.addEventListener('click', pauseBreathing);
+
+  function openModal(triggerEl){
+    lastFocused = triggerEl || document.activeElement;
+    modalBackdrop.classList.add('open');
+    modalPhase.textContent = 'Prepárate';
+    cycleCount = 0;
+    modalCycleCount.textContent = '0';
+    modalStart.hidden = false;
+    modalStop.hidden = true;
+    modalCore.style.animationPlayState = 'paused';
+    closeMenu();
+    setTimeout(() => modalClose.focus(), 50);
+  }
+  function closeModal(){
+    running = false;
+    clearTimers();
+    modalBackdrop.classList.remove('open');
+    modalCore.style.animationPlayState = 'paused';
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+  document.querySelectorAll('[data-open-modal]').forEach(el => {
+    el.addEventListener('click', (e) => openModal(e.currentTarget));
+  });
+  modalClose.addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', (e) => {
+    if (e.target === modalBackdrop) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal();
+  });
+</script>
+
+</body>
+</html>
