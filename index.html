@@ -372,6 +372,102 @@
   }
   .modal .cta-row{margin-top:26px;}
 
+  /* pillar practical example */
+  .pillar-example{
+    margin-top:16px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:0.82rem; color:var(--sage); line-height:1.55;
+  }
+  .pillar-example b{color:var(--sage); font-weight:600;}
+
+  /* manifesto practical application line */
+  .manifesto-apply{
+    margin-top:6px; font-family:'Inter',sans-serif; font-style:normal;
+    font-size:0.84rem; color:var(--bone-dim); line-height:1.5;
+  }
+
+  /* gauge practical tip */
+  .gauge-tip{
+    max-width:46ch; text-align:center; font-size:0.86rem; color:var(--bone);
+    line-height:1.6; min-height:2.6em; font-family:'Fraunces',serif; font-style:italic;
+  }
+
+  /* IndoYoga bridge banner */
+  .bridge{
+    max-width:820px; margin:0 auto; display:flex; align-items:center; gap:28px;
+    padding:34px 38px; border:1px solid var(--line); border-radius:20px;
+    background:linear-gradient(120deg, rgba(140,168,145,0.07), rgba(212,168,87,0.05));
+    flex-wrap:wrap;
+  }
+  .bridge-icon{
+    width:56px; height:56px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--ink-2); border:1px solid var(--line); font-size:1.6rem;
+  }
+  .bridge-text{flex:1; min-width:220px;}
+  .bridge-text h3{font-family:'Fraunces',serif; font-weight:500; font-size:1.15rem; margin-bottom:6px;}
+  .bridge-text p{color:var(--bone-dim); font-size:0.9rem; line-height:1.55;}
+  .bridge .btn{flex-shrink:0;}
+
+  /* expanded preview cards (Portafolio consciente / Comunidad) */
+  .previews{max-width:920px; margin:40px auto 0; display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .preview-card{
+    border:1px solid var(--line); border-radius:18px; padding:30px; background:var(--ink-2);
+  }
+  .preview-card .kicker{font-size:0.68rem;}
+  .preview-card h4{font-family:'Fraunces',serif; font-weight:500; font-size:1.15rem; margin:10px 0 10px;}
+  .preview-card > p{color:var(--bone-dim); font-size:0.88rem; line-height:1.6; margin-bottom:20px;}
+
+  .mock-position{
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    padding:12px 14px; border:1px solid var(--line); border-radius:10px; margin-bottom:8px;
+    font-family:'JetBrains Mono',monospace; font-size:0.76rem;
+  }
+  .mock-position .mp-name{color:var(--bone); font-family:'Inter',sans-serif; font-weight:500; font-size:0.84rem;}
+  .mock-position .mp-limit{color:var(--bone-dim);}
+  .mock-position .mp-status{padding:3px 10px; border-radius:999px; font-size:0.68rem;}
+  .mock-position .mp-status.ok{background:rgba(140,168,145,0.18); color:var(--sage);}
+  .mock-position .mp-status.watch{background:rgba(212,168,87,0.18); color:var(--gold);}
+
+  .mock-thread{
+    border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:10px;
+  }
+  .mock-thread .mt-head{display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:var(--bone-dim); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.06em;}
+  .mock-thread p{color:var(--bone); font-size:0.86rem; line-height:1.55; font-style:italic; font-family:'Fraunces',serif;}
+
+  .preview-example{
+    margin-top:16px; font-size:0.8rem; color:var(--bone-dim); line-height:1.6;
+    border-top:1px solid var(--line); padding-top:14px;
+  }
+  .preview-example b{color:var(--gold); font-weight:600;}
+
+  /* lead-capture gate (inside practice modal) */
+  .gate p.gate-lead{color:var(--bone-dim); font-size:0.88rem; line-height:1.6; margin:14px 0 22px;}
+  .gate-field{margin-bottom:14px; text-align:left;}
+  .gate-field label{
+    display:block; font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--bone-dim); margin-bottom:6px;
+  }
+  .gate-field input{
+    width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--line);
+    background:var(--ink); color:var(--bone); font-family:'Inter',sans-serif; font-size:0.94rem;
+  }
+  .gate-field input:focus{outline:none; border-color:var(--gold);}
+  .gate-field input::placeholder{color:rgba(242,237,228,0.32);}
+  .gate-note{font-size:0.72rem; color:var(--bone-dim); opacity:0.75; margin-top:6px; line-height:1.5; text-align:left;}
+  .gate-error{color:var(--rose); font-size:0.8rem; margin-top:-6px; margin-bottom:10px; text-align:left; min-height:1.2em;}
+  .gate-skip{margin-top:14px; font-size:0.76rem; color:var(--bone-dim); text-decoration:underline; background:none; border:0; cursor:pointer;}
+
+  /* footer credit */
+  .footer-credit{font-size:0.76rem; color:var(--bone-dim);}
+  .footer-credit a{text-decoration:underline; text-decoration-color:var(--line);}
+  .footer-credit a:hover{color:var(--gold); text-decoration-color:var(--gold);}
+
+  @media (max-width:760px){
+    .previews{grid-template-columns:1fr;}
+    .bridge{flex-direction:column; text-align:center; justify-content:center;}
+    .bridge-text{text-align:center;}
+  }
+
   @media (max-width:980px){
     .pillars{grid-template-columns:repeat(2,1fr);}
   }
@@ -404,7 +500,7 @@
 
 <header>
   <a href="#main" class="brand" aria-label="CryptoYogui — ir al inicio">
-    <img class="logo-mark" src="/logo-icon.png" width="34" height="34" alt="">
+    <img class="logo-mark" src="/logo-icon.png" width="46" height="46" alt="">
     <span class="logo">crypto<em>yogui</em></span>
   </a>
   <nav id="primaryNav">
@@ -463,25 +559,38 @@
       <div class="pillar-mark">respiración</div>
       <h3>Ritual de apertura</h3>
       <p>Antes de cada sesión, un ciclo de respiración guiada de 90 segundos. El mercado sigue abierto; tu mente decide cuándo entrar.</p>
+      <div class="pillar-example"><b>Ejemplo:</b> abrís la app para revisar tu portafolio después de una caída del 8%. Antes de mirar un solo precio, hacés 6 respiraciones 4-7-8. Recién ahí decidís si hay algo que hacer — casi siempre, la respuesta es "nada, todavía".</div>
     </div>
     <div class="pillar">
       <img class="pillar-wm" src="/logo-icon.png" alt="" aria-hidden="true">
       <div class="pillar-mark">claridad</div>
       <h3>Datos sin ruido</h3>
       <p>Portafolio y velas presentados con la misma quietud visual que un espacio de meditación. Nada parpadea para robarte la atención.</p>
+      <div class="pillar-example"><b>Ejemplo:</b> sin notificaciones push cada vez que una moneda sube o baja un 2%. Solo un resumen diario, a la misma hora, con el mismo tono visual — como abrir la persiana, no como una alarma.</div>
     </div>
     <div class="pillar">
       <img class="pillar-wm" src="/logo-icon.png" alt="" aria-hidden="true">
       <div class="pillar-mark">disciplina</div>
       <h3>Límites conscientes</h3>
       <p>Define tus reglas de entrada y salida en calma, no en pánico. El sistema las recuerda cuando tú las olvidas.</p>
+      <div class="pillar-example"><b>Ejemplo:</b> "Vendo un tercio si sube +30%. No compro más de lo que puedo perder sin perder el sueño. Reviso mis reglas solo los domingos." Las escribís una vez, en calma — y las seguís, incluso cuando el precio grita lo contrario.</div>
     </div>
     <div class="pillar">
       <img class="pillar-wm" src="/logo-icon.png" alt="" aria-hidden="true">
       <div class="pillar-mark">registro</div>
       <h3>Diario de decisiones</h3>
       <p>Anota por qué entraste y por qué saliste. Con el tiempo, ese patrón te enseña más que cualquier indicador.</p>
+      <div class="pillar-example"><b>Ejemplo de entrada:</b> "12 mar — Compré BTC tras 3 días de caída. Motivo: llevaba 40 días sin comprar impulsivamente. Sensación: calma, no euforia. Resultado a revisar en 30 días."</div>
     </div>
+  </div>
+
+  <div class="bridge reveal" style="margin-top:64px;">
+    <div class="bridge-icon" aria-hidden="true">🧘</div>
+    <div class="bridge-text">
+      <h3>¿Buscás yoga de verdad?</h3>
+      <p>CryptoYogui toma prestado el lenguaje del yoga para hablar de calma financiera — pero no es una escuela de yoga. Para práctica real de Ashtanga, con cuerpo, respiración y presencia, la casa es <strong>IndoYoga</strong>, la escuela de Kike Fay.</p>
+    </div>
+    <a href="https://indoyoga.org" target="_blank" rel="noopener" class="btn btn-ghost">Visitar IndoYoga →</a>
   </div>
 </section>
 
@@ -510,6 +619,7 @@
       <div class="gauge-zone" id="gaugeZone">Equilibrio</div>
     </div>
     <button class="btn btn-ghost" id="gaugeBtn" type="button">Recalcular calma</button>
+    <p class="gauge-tip" id="gaugeTip" aria-live="polite">"El equilibrio no elimina el riesgo — lo hace visible."</p>
     <p class="gauge-note">Concepto ilustrativo — no refleja datos de mercado en vivo ni constituye asesoría financiera.</p>
   </div>
 </section>
@@ -523,19 +633,31 @@
   <div class="manifesto reveal">
     <div class="manifesto-item">
       <div class="manifesto-num">01</div>
-      <p>Equilibrio antes que apalancamiento.</p>
+      <div>
+        <p>Equilibrio antes que apalancamiento.</p>
+        <div class="manifesto-apply">Aplicación: si necesitás pedir prestado para invertir, todavía no es el momento de invertir.</div>
+      </div>
     </div>
     <div class="manifesto-item">
       <div class="manifesto-num">02</div>
-      <p>La calma es una estrategia, no una excusa.</p>
+      <div>
+        <p>La calma es una estrategia, no una excusa.</p>
+        <div class="manifesto-apply">Aplicación: "esperar tranquilo" solo cuenta si tenías un plan antes de esperar — no cuando ya perdiste y decidís llamarlo paciencia.</div>
+      </div>
     </div>
     <div class="manifesto-item">
       <div class="manifesto-num">03</div>
-      <p>Cada ciclo del mercado respira igual que tú: inhala, sostiene, exhala.</p>
+      <div>
+        <p>Cada ciclo del mercado respira igual que tú: inhala, sostiene, exhala.</p>
+        <div class="manifesto-apply">Aplicación: antes de reaccionar a una vela roja, preguntate en qué parte del ciclo — no del precio — estás parado.</div>
+      </div>
     </div>
     <div class="manifesto-item">
       <div class="manifesto-num">04</div>
-      <p>Invertir con atención es invertir con ventaja.</p>
+      <div>
+        <p>Invertir con atención es invertir con ventaja.</p>
+        <div class="manifesto-apply">Aplicación: la mayoría de las pérdidas no vienen de una mala inversión, sino de una buena inversión sostenida con la mente en otro lado.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -558,7 +680,7 @@
         <span>¿Necesito experiencia previa en yoga o meditación?</span>
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a"><p>Ninguna. El ritual de respiración dura 90 segundos y cualquiera puede empezar hoy, sin esterilla ni suscripción.</p></div>
+      <div class="faq-a"><p>Ninguna. El ritual de respiración dura 90 segundos y cualquiera puede empezar hoy, sin esterilla ni suscripción. Si lo que buscás es una práctica de yoga real y completa, visitá <a href="https://indoyoga.org" target="_blank" rel="noopener" style="text-decoration:underline;">IndoYoga</a>, la escuela de Kike Fay.</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" type="button" aria-expanded="false">
@@ -581,6 +703,20 @@
       </button>
       <div class="faq-a"><p>Por ahora es un concepto ilustrativo pensado para practicar la idea — no refleja precios en vivo ni constituye asesoría financiera.</p></div>
     </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span>¿Por qué me piden nombre, correo y celular antes de la práctica gratuita?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p>Para poder acompañarte de verdad: avisarte cuando abra el Portafolio consciente o la Comunidad, y no perder el contacto con quienes empiezan la práctica. No compartimos tus datos con terceros ni los usamos para nada fuera de CryptoYogui.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span>¿CryptoYogui tiene relación con IndoYoga?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p>Sí. CryptoYogui está creado por Kike Fay y auspiciado por <a href="https://indoyoga.org" target="_blank" rel="noopener" style="text-decoration:underline;">IndoYoga</a>, su escuela de Ashtanga Yoga en Gualeguaychú. Si tu interés es el yoga como disciplina física y espiritual, ese es el lugar.</p></div>
+    </div>
   </div>
 </section>
 
@@ -595,7 +731,7 @@
         <div class="track-dot g"></div>
         <div>
           <h4>Sesión guiada</h4>
-          <p>Una práctica diaria de 10 minutos antes de revisar tu portafolio.</p>
+          <p>Una práctica diaria de 10 minutos antes de revisar tu portafolio. Te pedimos nombre, correo y celular una sola vez, para poder acompañarte.</p>
         </div>
       </div>
       <button class="track-tag" type="button" data-open-modal>empezar · gratis</button>
@@ -621,6 +757,45 @@
       <div class="track-tag">lista de espera</div>
     </div>
   </div>
+
+  <div class="previews reveal">
+    <div class="preview-card">
+      <div class="kicker">Teoría</div>
+      <h4>Cómo funcionará el Portafolio consciente</h4>
+      <p>En vez de un dashboard que parpadea con cada movimiento, vas a definir tus propios límites una vez — y el sistema los va a recordar por vos. No decide, no compra, no vende: solo te avisa cuando tu propia regla se cumple, con el mismo tono calmo de toda la práctica.</p>
+      <div class="mock-position">
+        <div>
+          <div class="mp-name">BTC</div>
+          <div class="mp-limit">límite: -20% · revisar domingos</div>
+        </div>
+        <div class="mp-status ok">dentro del límite</div>
+      </div>
+      <div class="mock-position">
+        <div>
+          <div class="mp-name">ETH</div>
+          <div class="mp-limit">límite: tomar 30% de ganancia en +40%</div>
+        </div>
+        <div class="mp-status watch">cerca del límite</div>
+      </div>
+      <div class="preview-example"><b>Ejemplo práctico:</b> Ana definió vender un tercio de su ETH si sube +40%. El lunes, ETH sube 38%. El sistema no vende por ella — le muestra, en calma, que está a dos puntos de su propia regla. Ana decide: mantener o ejecutar. La decisión sigue siendo suya.</div>
+    </div>
+
+    <div class="preview-card">
+      <div class="kicker">Teoría</div>
+      <h4>Cómo será la Comunidad</h4>
+      <p>Ni un chat de señales ni un grupo que grita "¡compren ya!". Un espacio con un ritmo semanal fijo: un tema de respiración y un tema de mercado, para conversar — no para copiar operaciones de nadie.</p>
+      <div class="mock-thread">
+        <div class="mt-head"><span>Ritual semanal · lunes</span><span>práctica</span></div>
+        <p>"Esta semana: notá una vez al día en qué parte del ciclo estás — inhalando (entrando), sosteniendo (esperando) o exhalando (saliendo). No hace falta compartirlo, solo notarlo."</p>
+      </div>
+      <div class="mock-thread">
+        <div class="mt-head"><span>Ritual semanal · jueves</span><span>mercado</span></div>
+        <p>"Contá una decisión que NO tomaste esta semana por seguir tu regla, no tu impulso. Esas son las que más cuentan."</p>
+      </div>
+      <div class="preview-example"><b>Ejemplo práctico:</b> en la semana en que el mercado cae 15%, el hilo del jueves no pregunta "¿qué compraron?" sino "¿qué regla los ayudó a no reaccionar?". El foco siempre vuelve a la disciplina, no al precio.</div>
+    </div>
+  </div>
+
   <p class="disclaimer reveal">CryptoYogui ofrece contenido educativo y una práctica de bienestar aplicada a tus finanzas. No es asesoría financiera, gestión de activos ni una recomendación de inversión.</p>
 </section>
 
@@ -638,10 +813,11 @@
   <div class="footer-top">
     <div class="footer-brand">
       <a href="#main" class="brand" aria-label="CryptoYogui — ir al inicio">
-        <img class="logo-mark" src="/logo-icon.png" width="30" height="30" alt="">
+        <img class="logo-mark" src="/logo-icon.png" width="40" height="40" alt="">
         <span class="logo">crypto<em>yogui</em></span>
       </a>
       <p>Un método que une la disciplina de la meditación con la disciplina del mercado.</p>
+      <p class="footer-credit">Creado por <strong>Kike Fay</strong> · Auspiciado por <a href="https://indoyoga.org" target="_blank" rel="noopener">IndoYoga</a></p>
     </div>
     <nav class="footer-nav">
       <div>
@@ -664,22 +840,50 @@
 </footer>
 
 <div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar práctica">✕</button>
-    <div id="modalTitle" class="kicker">Práctica guiada</div>
-    <div class="practice modal-practice">
-      <div class="ring"></div>
-      <div class="ring r2"></div>
-      <div class="breath-core" id="modalCore"></div>
-      <div class="breath-label">
-        <div class="breath-word" id="modalPhase">Prepárate</div>
-        <div class="breath-tick">4 – 7 – 8</div>
-      </div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar">✕</button>
+
+    <div id="gateView" class="gate">
+      <div id="gateTitle" class="kicker">Antes de empezar</div>
+      <h3 style="font-family:'Fraunces',serif; font-weight:500; font-size:1.3rem; margin-top:10px;">Dejanos tus datos</h3>
+      <p class="gate-lead">Así podemos avisarte cuando abra el Portafolio consciente y la Comunidad, y acompañarte en tu práctica. Te lo pedimos una sola vez.</p>
+      <form id="gateForm" novalidate>
+        <div class="gate-field">
+          <label for="gateName">Nombre</label>
+          <input type="text" id="gateName" name="nombre" autocomplete="name" placeholder="Tu nombre">
+        </div>
+        <div class="gate-field">
+          <label for="gateEmail">Correo *</label>
+          <input type="email" id="gateEmail" name="email" autocomplete="email" required placeholder="tu@correo.com">
+        </div>
+        <div class="gate-field">
+          <label for="gatePhone">Celular *</label>
+          <input type="tel" id="gatePhone" name="celular" autocomplete="tel" required placeholder="+54 9 11 ...">
+        </div>
+        <div class="gate-error" id="gateError" role="alert"></div>
+        <div class="cta-row" style="margin-top:2px;">
+          <button class="btn btn-primary" type="submit" id="gateSubmit">Continuar a la práctica</button>
+        </div>
+      </form>
+      <p class="gate-note">Tus datos se usan solo para acompañarte dentro de CryptoYogui. Nunca los compartimos con terceros.</p>
     </div>
-    <div class="modal-cycles">Ciclos completados: <span id="modalCycleCount">0</span></div>
-    <div class="cta-row">
-      <button class="btn btn-primary" id="modalStart" type="button">Comenzar</button>
-      <button class="btn btn-ghost" id="modalStop" type="button" hidden>Pausar</button>
+
+    <div id="practiceView" hidden>
+      <div id="practiceTitle" class="kicker">Práctica guiada</div>
+      <div class="practice modal-practice">
+        <div class="ring"></div>
+        <div class="ring r2"></div>
+        <div class="breath-core" id="modalCore"></div>
+        <div class="breath-label">
+          <div class="breath-word" id="modalPhase">Prepárate</div>
+          <div class="breath-tick">4 – 7 – 8</div>
+        </div>
+      </div>
+      <div class="modal-cycles">Ciclos completados: <span id="modalCycleCount">0</span></div>
+      <div class="cta-row">
+        <button class="btn btn-primary" id="modalStart" type="button">Comenzar</button>
+        <button class="btn btn-ghost" id="modalStop" type="button" hidden>Pausar</button>
+      </div>
     </div>
   </div>
 </div>
@@ -767,7 +971,15 @@
   const gaugeNeedle = document.getElementById('gaugeNeedle');
   const gaugeValue = document.getElementById('gaugeValue');
   const gaugeZone = document.getElementById('gaugeZone');
+  const gaugeTip = document.getElementById('gaugeTip');
   const gaugeBtn = document.getElementById('gaugeBtn');
+  const gaugeTips = {
+    'Pánico': 'En pánico, la regla más útil es no tomar ninguna decisión nueva — solo revisar las que ya escribiste en calma.',
+    'Ansiedad': 'La ansiedad pide acción inmediata. Practicá el ritual de apertura antes de tocar cualquier posición.',
+    'Equilibrio': 'Este es el estado en el que las reglas se escriben mejor — y en el que casi nunca sentís la necesidad de escribirlas.',
+    'Confianza': 'La confianza es útil si viene de un plan. Si viene solo de una racha, es el momento de revisar tus límites, no de subirlos.',
+    'Euforia': 'En euforia, la pregunta no es "cuánto más puedo ganar" sino "cuánto ya gané y todavía no protegí".'
+  };
   function setGauge(value){
     value = Math.max(2, Math.min(98, value));
     const deg = (value - 50) / 50 * 88;
@@ -780,20 +992,90 @@
     else if (value < 80) zone = 'Confianza';
     else zone = 'Euforia';
     gaugeZone.textContent = zone;
+    gaugeTip.textContent = '"' + gaugeTips[zone] + '"';
   }
   gaugeBtn.addEventListener('click', () => setGauge(Math.random() * 100));
   setGauge(50);
 
   // guided breathing modal
   const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalEl = document.querySelector('.modal');
   const modalClose = document.getElementById('modalClose');
+  const gateView = document.getElementById('gateView');
+  const practiceView = document.getElementById('practiceView');
+  const gateForm = document.getElementById('gateForm');
+  const gateEmail = document.getElementById('gateEmail');
+  const gatePhone = document.getElementById('gatePhone');
+  const gateName = document.getElementById('gateName');
+  const gateError = document.getElementById('gateError');
+  const gateSubmit = document.getElementById('gateSubmit');
   const modalPhase = document.getElementById('modalPhase');
   const modalCore = document.getElementById('modalCore');
   const modalStart = document.getElementById('modalStart');
   const modalStop = document.getElementById('modalStop');
   const modalCycleCount = document.getElementById('modalCycleCount');
 
+  const LEAD_ENDPOINT = 'https://cryptoyogui.com/api/lead';
   let running = false, cycleCount = 0, timerIds = [], lastFocused = null;
+
+  function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+  function showPracticeView(){
+    gateView.hidden = true;
+    practiceView.hidden = false;
+    modalEl.setAttribute('aria-labelledby', 'practiceTitle');
+    resetPracticeState();
+    setTimeout(() => modalStart.focus(), 50);
+  }
+
+  function showGateView(){
+    gateView.hidden = false;
+    practiceView.hidden = true;
+    modalEl.setAttribute('aria-labelledby', 'gateTitle');
+    gateError.textContent = '';
+    gateForm.reset();
+    setTimeout(() => gateName.focus(), 50);
+  }
+
+  gateForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nombre = gateName.value.trim();
+    const email = gateEmail.value.trim();
+    const celular = gatePhone.value.trim();
+
+    if (!isValidEmail(email)) {
+      gateError.textContent = 'Ingresá un correo válido.';
+      gateEmail.focus();
+      return;
+    }
+    if (celular.length < 6) {
+      gateError.textContent = 'Ingresá un número de celular válido.';
+      gatePhone.focus();
+      return;
+    }
+    gateError.textContent = '';
+    gateSubmit.disabled = true;
+    gateSubmit.textContent = 'Guardando...';
+
+    const payload = { nombre, email, celular, origen: location.pathname };
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4000);
+
+    fetch(LEAD_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    }).catch((err) => {
+      console.warn('No se pudo guardar el registro (se continúa igual):', err);
+    }).finally(() => {
+      clearTimeout(timeout);
+      try { sessionStorage.setItem('cyLeadCaptured', '1'); } catch (e) {}
+      gateSubmit.disabled = false;
+      gateSubmit.textContent = 'Continuar a la práctica';
+      showPracticeView();
+    });
+  });
 
   function clearTimers(){ timerIds.forEach(clearTimeout); timerIds = []; }
 
@@ -834,17 +1116,28 @@
   modalStart.addEventListener('click', startBreathing);
   modalStop.addEventListener('click', pauseBreathing);
 
-  function openModal(triggerEl){
-    lastFocused = triggerEl || document.activeElement;
-    modalBackdrop.classList.add('open');
+  function resetPracticeState(){
+    running = false;
+    clearTimers();
     modalPhase.textContent = 'Prepárate';
     cycleCount = 0;
     modalCycleCount.textContent = '0';
     modalStart.hidden = false;
     modalStop.hidden = true;
     modalCore.style.animationPlayState = 'paused';
+  }
+
+  function openModal(triggerEl){
+    lastFocused = triggerEl || document.activeElement;
+    modalBackdrop.classList.add('open');
     closeMenu();
-    setTimeout(() => modalClose.focus(), 50);
+    let alreadyCaptured = false;
+    try { alreadyCaptured = sessionStorage.getItem('cyLeadCaptured') === '1'; } catch (e) {}
+    if (alreadyCaptured) {
+      showPracticeView();
+    } else {
+      showGateView();
+    }
   }
   function closeModal(){
     running = false;
