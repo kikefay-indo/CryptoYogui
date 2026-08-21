@@ -97,6 +97,10 @@
     color:var(--bone); font-size:0.82rem; background:none; cursor:pointer;
   }
   .nav-cta:hover{border-color:var(--gold); color:var(--gold);}
+  .nav-cta-trader{display:inline-flex; align-items:center; gap:7px; color:var(--sage);}
+  .nav-cta-trader span{font-size:0.7rem;}
+  .nav-cta-trader:hover{border-color:var(--sage); color:var(--sage);}
+  @media(max-width:760px){.nav-cta-trader{display:none;}}
 
   .menu-btn{
     display:none; flex-direction:column; justify-content:center; gap:5px;
@@ -115,6 +119,10 @@
   }
   .mobile-nav.open{opacity:1; visibility:visible; transform:translateY(0);}
   .mobile-nav a{font-family:'Fraunces',serif; font-size:1.6rem;}
+  .mobile-nav-cta{
+    font-family:'Fraunces',serif; font-style:italic; font-size:1.15rem; color:var(--sage);
+    background:none; border:1px solid var(--line); border-radius:999px; padding:10px 26px; cursor:pointer;
+  }
 
   /* HERO */
   .hero{
@@ -174,24 +182,49 @@
     position:absolute; inset:0; margin:auto; width:46%; height:46%;
     border-radius:50%;
     background:radial-gradient(circle at 35% 30%, rgba(212,168,87,0.35), rgba(140,168,145,0.18) 60%, transparent 75%);
-    animation:breathe 19s ease-in-out infinite;
+    animation:breathe-panico 19s ease-in-out infinite;
   }
-  @keyframes breathe{
+  /* one keyframe set per breathing pattern — percentages match each state's phase split */
+  @keyframes breathe-panico{           /* 4-7-8 · 19s total */
     0%{transform:scale(0.72);}
-    21%{transform:scale(1.08);}      /* inhale 4s of 19s cycle */
-    58%{transform:scale(1.08);}      /* hold 7s */
-    100%{transform:scale(0.72);}     /* exhale 8s */
+    21.05%{transform:scale(1.08);}     /* inhale 4s */
+    57.89%{transform:scale(1.08);}     /* hold 7s */
+    100%{transform:scale(0.72);}       /* exhale 8s */
+  }
+  @keyframes breathe-dispersion{       /* 3-6-9 · 18s total */
+    0%{transform:scale(0.72);}
+    16.67%{transform:scale(1.08);}     /* inhale 3s */
+    50%{transform:scale(1.08);}        /* hold 6s */
+    100%{transform:scale(0.72);}       /* exhale 9s */
+  }
+  @keyframes breathe-euforia{          /* cuadrado 4-4-4-4 · 16s total */
+    0%{transform:scale(0.72);}
+    25%{transform:scale(1.08);}        /* inhale 4s */
+    50%{transform:scale(1.08);}        /* hold 4s */
+    75%{transform:scale(0.72);}        /* exhale 4s */
+    100%{transform:scale(0.72);}       /* hold 4s */
   }
   .breath-label{
     position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
     flex-direction:column; text-align:center;
   }
   .breath-word{
-    font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:0.14em;
-    text-transform:uppercase; color:var(--bone-dim);
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--bone-dim); transition:color .35s ease;
+  }
+  /* big live countdown — ticks once per second, colored by the current phase */
+  .breath-count{
+    font-family:'Fraunces',serif; font-weight:500; font-size:2.5rem; line-height:1;
+    margin-top:6px; color:var(--gold); transition:color .35s ease;
+    font-variant-numeric:tabular-nums; min-height:1.1em;
+  }
+  .count-tick{animation:countPulse .5s cubic-bezier(.34,1.56,.64,1);}
+  @keyframes countPulse{
+    0%{transform:scale(0.8); opacity:0.5;}
+    100%{transform:scale(1); opacity:1;}
   }
   .breath-tick{
-    font-family:'Fraunces',serif; font-style:italic; font-size:1rem; color:var(--gold); margin-top:4px;
+    font-family:'Fraunces',serif; font-style:italic; font-size:0.85rem; color:var(--gold); margin-top:6px; opacity:0.75;
   }
 
   .candles{
@@ -200,6 +233,100 @@
   }
   .candle{width:4px; border-radius:2px; background:var(--sage); opacity:0.85;}
   .candle.down{background:var(--rose);}
+
+  /* animated progress ring — traces the current breath cycle around the circle */
+  .breath-arc{position:absolute; inset:0; transform:rotate(-90deg); pointer-events:none;}
+  .breath-arc circle{fill:none;}
+  .breath-arc .arc-track{stroke:var(--line); stroke-width:1.4;}
+  .breath-arc-fill{
+    stroke:var(--gold); stroke-width:2.2; stroke-linecap:round;
+    stroke-dasharray:301.59; stroke-dashoffset:301.59;
+    transition:stroke .4s ease;
+  }
+  @keyframes arc-fill{
+    0%{stroke-dashoffset:301.59;}
+    100%{stroke-dashoffset:0;}
+  }
+
+  /* MOOD PICKER — elegí tu estado para practicar */
+  .mood-picker{
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+    margin-top:38px;
+  }
+  .mood-picker.compact{margin-top:0; margin-bottom:6px; gap:8px;}
+  .mood-btn{
+    position:relative; display:flex; align-items:center; gap:9px;
+    padding:10px 18px 10px 10px; border-radius:999px;
+    border:1px solid var(--line); background:rgba(242,237,228,0.03);
+    cursor:pointer; transition:transform .25s ease, border-color .25s ease, background .25s ease;
+    font-family:'Inter',sans-serif; font-size:0.82rem; color:var(--bone-dim);
+  }
+  .mood-picker.compact .mood-btn{padding:7px 14px 7px 7px; font-size:0.74rem;}
+  .mood-btn:hover{transform:translateY(-2px); color:var(--bone);}
+  .mood-icon{
+    width:26px; height:26px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:0.92rem;
+    transition:box-shadow .3s ease;
+  }
+  .mood-picker.compact .mood-icon{width:21px; height:21px; font-size:0.78rem;}
+  .mood-name{font-weight:500;}
+  .mood-btn[data-mood="panico"] .mood-icon{background:rgba(201,123,132,0.22); color:var(--rose);}
+  .mood-btn[data-mood="dispersion"] .mood-icon{background:rgba(140,168,145,0.22); color:var(--sage);}
+  .mood-btn[data-mood="euforia"] .mood-icon{background:rgba(212,168,87,0.22); color:var(--gold);}
+  .mood-btn[data-mood="panico"][aria-pressed="true"]{border-color:var(--rose); background:rgba(201,123,132,0.08); color:var(--bone);}
+  .mood-btn[data-mood="dispersion"][aria-pressed="true"]{border-color:var(--sage); background:rgba(140,168,145,0.08); color:var(--bone);}
+  .mood-btn[data-mood="euforia"][aria-pressed="true"]{border-color:var(--gold); background:rgba(212,168,87,0.08); color:var(--bone);}
+  .mood-btn[data-mood="panico"][aria-pressed="true"] .mood-icon{box-shadow:0 0 0 4px rgba(201,123,132,0.28);}
+  .mood-btn[data-mood="dispersion"][aria-pressed="true"] .mood-icon{box-shadow:0 0 0 4px rgba(140,168,145,0.28);}
+  .mood-btn[data-mood="euforia"][aria-pressed="true"] .mood-icon{box-shadow:0 0 0 4px rgba(212,168,87,0.28);}
+
+  /* mood detail — symptom + expected result under the circle, fades on change */
+  .mood-detail{margin-top:24px; max-width:44ch; text-align:center; min-height:2.7em;}
+  .mood-symptom{font-size:0.86rem; color:var(--bone-dim); line-height:1.55;}
+  .mood-result{margin-top:5px; font-family:'Fraunces',serif; font-style:italic; font-size:0.96rem;}
+  .mood-detail[data-mood="panico"] .mood-result{color:var(--rose);}
+  .mood-detail[data-mood="dispersion"] .mood-result{color:var(--sage);}
+  .mood-detail[data-mood="euforia"] .mood-result{color:var(--gold);}
+  .mood-fade{animation:moodFade .45s ease;}
+  @keyframes moodFade{ from{opacity:0; transform:translateY(5px);} to{opacity:1; transform:none;} }
+
+  /* mood guide table — toggleable */
+  .mood-table-toggle{
+    margin-top:30px; background:none; border:0; cursor:pointer;
+    font-family:'JetBrains Mono',monospace; font-size:0.74rem; letter-spacing:0.08em;
+    color:var(--bone-dim); text-transform:uppercase; display:inline-flex; align-items:center; gap:8px;
+    padding:8px 4px;
+  }
+  .mood-table-toggle:hover{color:var(--gold);}
+  .mood-table-toggle .chevron{transition:transform .3s ease; font-size:0.95rem; display:inline-block;}
+  .mood-table-toggle[aria-expanded="true"] .chevron{transform:rotate(180deg);}
+  .mood-table-wrap{
+    max-width:920px; margin:0 auto 0; overflow-x:auto; overflow-y:hidden;
+    max-height:0; opacity:0; transition:max-height .5s ease, opacity .4s ease, margin .5s ease;
+  }
+  .mood-table-wrap.open{max-height:640px; opacity:1; margin-top:20px;}
+  .mood-table{
+    width:100%; border-collapse:collapse; min-width:640px;
+    border:1px solid var(--line); border-radius:16px; overflow:hidden; font-size:0.86rem;
+  }
+  .mood-table th{
+    font-family:'JetBrains Mono',monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--bone-dim); text-align:left; padding:14px 16px; background:var(--ink-2); border-bottom:1px solid var(--line);
+  }
+  .mood-table td{padding:16px; border-bottom:1px solid var(--line); color:var(--bone-dim); vertical-align:top; line-height:1.5;}
+  .mood-table tr:last-child td{border-bottom:0;}
+  .mood-table tbody tr{transition:background .3s ease;}
+  .mood-table td:first-child{color:var(--bone); font-weight:500; display:flex; align-items:center; gap:10px; white-space:nowrap;}
+  .mood-table .row-dot{width:9px; height:9px; border-radius:50%; flex-shrink:0;}
+  .mood-table tr[data-mood="panico"] .row-dot{background:var(--rose);}
+  .mood-table tr[data-mood="dispersion"] .row-dot{background:var(--sage);}
+  .mood-table tr[data-mood="euforia"] .row-dot{background:var(--gold);}
+  .mood-table .row-pattern{font-family:'JetBrains Mono',monospace; color:var(--gold); font-size:0.82rem; white-space:nowrap;}
+  .mood-table .row-select{
+    font-family:'JetBrains Mono',monospace; font-size:0.68rem; border:1px solid var(--line); background:none;
+    color:var(--bone-dim); padding:6px 13px; border-radius:999px; cursor:pointer; white-space:nowrap;
+  }
+  .mood-table .row-select:hover{border-color:var(--gold); color:var(--gold);}
 
   section{position:relative; z-index:1; padding:120px 6vw;}
   .section-head{max-width:640px; margin:0 auto 64px; text-align:center;}
@@ -409,7 +536,7 @@
   .bridge .btn{flex-shrink:0;}
 
   /* expanded preview cards (Portafolio consciente / Comunidad) */
-  .previews{max-width:920px; margin:40px auto 0; display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .previews{max-width:1320px; margin:40px auto 0; display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px;}
   .preview-card{
     border:1px solid var(--line); border-radius:18px; padding:30px; background:var(--ink-2);
   }
@@ -469,6 +596,7 @@
   }
 
   @media (max-width:980px){
+    .previews{grid-template-columns:1fr 1fr;}
     .pillars{grid-template-columns:repeat(2,1fr);}
   }
 
@@ -486,7 +614,10 @@
   .js-reveal-ready .reveal.in-view{opacity:1; transform:none;}
 
   @media (prefers-reduced-motion: reduce){
-    .breath-core{animation:none;}
+    .breath-core{animation:none !important;}
+    .breath-arc-fill{animation:none !important;}
+    .candle{animation:none !important;}
+    .count-tick{animation:none !important;}
     .js-reveal-ready .reveal{opacity:1; transform:none; transition:none;}
     .gauge-needle{transition:none;}
   }
@@ -510,6 +641,7 @@
     <a href="#empieza">Empieza</a>
   </nav>
   <div class="header-actions">
+    <button class="nav-cta nav-cta-trader" type="button" data-open-modal="yoguitrader"><span aria-hidden="true">▲</span> YoguiTrader</button>
     <button class="nav-cta" type="button" data-open-modal>Practica ahora</button>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menú">
       <span></span><span></span><span></span>
@@ -522,6 +654,7 @@
   <a href="#filosofia">Filosofía</a>
   <a href="#preguntas">Preguntas</a>
   <a href="#empieza">Empieza</a>
+  <button type="button" class="mobile-nav-cta" data-open-modal="yoguitrader">YoguiTrader ▲</button>
 </div>
 
 <main id="main">
@@ -536,15 +669,55 @@
   </div>
   <div class="trust-line">sin tarjeta · sin cuenta · solo respira</div>
 
-  <div class="practice">
+  <div class="mood-picker" id="heroMoodPicker" role="group" aria-label="Elegí tu estado para practicar">
+    <button class="mood-btn" type="button" data-mood="panico" aria-pressed="true">
+      <span class="mood-icon" aria-hidden="true">🌊</span><span class="mood-name">Pánico</span>
+    </button>
+    <button class="mood-btn" type="button" data-mood="dispersion" aria-pressed="false">
+      <span class="mood-icon" aria-hidden="true">🌀</span><span class="mood-name">Dispersión</span>
+    </button>
+    <button class="mood-btn" type="button" data-mood="euforia" aria-pressed="false">
+      <span class="mood-icon" aria-hidden="true">🔥</span><span class="mood-name">Euforia</span>
+    </button>
+  </div>
+
+  <div class="practice" id="heroPractice">
     <div class="ring"></div>
+    <svg class="breath-arc" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="arc-track" cx="50" cy="50" r="48"></circle>
+      <circle class="breath-arc-fill" id="heroArc" cx="50" cy="50" r="48"></circle>
+    </svg>
     <div class="ring r2"></div>
-    <div class="breath-core"></div>
+    <div class="breath-core" id="heroCore"></div>
     <div class="breath-label">
-      <div class="breath-word">Inhala · Sostén · Exhala</div>
-      <div class="breath-tick">4 – 7 – 8</div>
+      <div class="breath-word" id="heroWord">Inhala</div>
+      <div class="breath-count" id="heroCount">1</div>
+      <div class="breath-tick" id="heroTick">4 – 7 – 8</div>
     </div>
     <div class="candles" id="candleRow"></div>
+  </div>
+
+  <div class="mood-detail" id="heroMoodDetail" data-mood="panico" aria-live="polite">
+    <p class="mood-symptom" id="heroMoodSymptom">Tu token cae un 20% y querés vender en pérdidas por miedo.</p>
+    <p class="mood-result" id="heroMoodResult">→ Apaga la alarma del cuerpo y te calma.</p>
+  </div>
+
+  <button class="mood-table-toggle" id="moodTableToggle" type="button" aria-expanded="false" aria-controls="moodTableWrap">
+    <span>Cuál elegir según tu estado en el mercado</span><span class="chevron">⌄</span>
+  </button>
+  <div class="mood-table-wrap" id="moodTableWrap">
+    <table class="mood-table" id="moodTable">
+      <thead>
+        <tr>
+          <th>Estado emocional</th>
+          <th>Síntoma en el mercado</th>
+          <th>Secuencia ideal</th>
+          <th>Resultado esperado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
   </div>
 </section>
 
@@ -723,7 +896,7 @@
 <section id="empieza">
   <div class="section-head reveal">
     <div class="kicker">Elige tu ritmo</div>
-    <h2>Tres formas de <span class="it">empezar</span></h2>
+    <h2>Formas de <span class="it">empezar</span></h2>
   </div>
   <div class="tracks reveal">
     <div class="track">
@@ -755,6 +928,16 @@
         </div>
       </div>
       <div class="track-tag">lista de espera</div>
+    </div>
+    <div class="track">
+      <div class="track-left">
+        <div class="track-dot g"></div>
+        <div>
+          <h4>YoguiTrader</h4>
+          <p>Calculadora de riesgo y tamaño de posición para XRP y BTC, con precios en vivo. Vos decidís — ella te muestra los números con calma, antes de que entres al mercado.</p>
+        </div>
+      </div>
+      <button class="track-tag" type="button" data-open-modal="yoguitrader">abrir · gratis</button>
     </div>
   </div>
 
@@ -793,6 +976,27 @@
         <p>"Contá una decisión que NO tomaste esta semana por seguir tu regla, no tu impulso. Esas son las que más cuentan."</p>
       </div>
       <div class="preview-example"><b>Ejemplo práctico:</b> en la semana en que el mercado cae 15%, el hilo del jueves no pregunta "¿qué compraron?" sino "¿qué regla los ayudó a no reaccionar?". El foco siempre vuelve a la disciplina, no al precio.</div>
+    </div>
+
+    <div class="preview-card">
+      <div class="kicker" style="color:var(--gold);">Disponible ahora</div>
+      <h4>YoguiTrader — calculadora de riesgo</h4>
+      <p>Antes de abrir una posición en XRP o BTC, cargá tu capital, tu palanca y tu stop loss. YoguiTrader calcula cuánto comprar, cuánto margen necesitás y qué ganarías o perderías según tu propio límite de riesgo — con precios en vivo, sin ejecutar nada por vos.</p>
+      <div class="mock-position">
+        <div>
+          <div class="mp-name">XRP · LONG</div>
+          <div class="mp-limit">riesgo fijo: 2% · palanca 3x</div>
+        </div>
+        <div class="mp-status ok">R:R obj. 2.0</div>
+      </div>
+      <div class="mock-position">
+        <div>
+          <div class="mp-name">BTC · SHORT</div>
+          <div class="mp-limit">riesgo fijo: 1% · palanca 1x</div>
+        </div>
+        <div class="mp-status watch">margen $612</div>
+      </div>
+      <div class="preview-example"><b>Ejemplo práctico:</b> definís que arriesgás solo el 2% de tu capital. YoguiTrader calcula sola cuánto XRP comprar para que, si el precio toca tu stop, pierdas exactamente eso — ni un dólar más, sin importar la palanca que uses.</div>
     </div>
   </div>
 
@@ -845,8 +1049,8 @@
 
     <div id="gateView" class="gate">
       <div id="gateTitle" class="kicker">Antes de empezar</div>
-      <h3 style="font-family:'Fraunces',serif; font-weight:500; font-size:1.3rem; margin-top:10px;">Dejanos tus datos</h3>
-      <p class="gate-lead">Así podemos avisarte cuando abra el Portafolio consciente y la Comunidad, y acompañarte en tu práctica. Te lo pedimos una sola vez.</p>
+      <h3 id="gateSubtitle" style="font-family:'Fraunces',serif; font-weight:500; font-size:1.3rem; margin-top:10px;">Dejanos tus datos</h3>
+      <p class="gate-lead" id="gateLead">Así podemos avisarte cuando abra el Portafolio consciente y la Comunidad, y acompañarte en tu práctica. Te lo pedimos una sola vez.</p>
       <form id="gateForm" novalidate>
         <div class="gate-field">
           <label for="gateName">Nombre</label>
@@ -870,13 +1074,29 @@
 
     <div id="practiceView" hidden>
       <div id="practiceTitle" class="kicker">Práctica guiada</div>
+      <div class="mood-picker compact" id="modalMoodPicker" role="group" aria-label="Elegí tu estado">
+        <button class="mood-btn" type="button" data-mood="panico" aria-pressed="true">
+          <span class="mood-icon" aria-hidden="true">🌊</span><span class="mood-name">Pánico</span>
+        </button>
+        <button class="mood-btn" type="button" data-mood="dispersion" aria-pressed="false">
+          <span class="mood-icon" aria-hidden="true">🌀</span><span class="mood-name">Dispersión</span>
+        </button>
+        <button class="mood-btn" type="button" data-mood="euforia" aria-pressed="false">
+          <span class="mood-icon" aria-hidden="true">🔥</span><span class="mood-name">Euforia</span>
+        </button>
+      </div>
       <div class="practice modal-practice">
         <div class="ring"></div>
+        <svg class="breath-arc" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="arc-track" cx="50" cy="50" r="48"></circle>
+          <circle class="breath-arc-fill" id="modalArc" cx="50" cy="50" r="48"></circle>
+        </svg>
         <div class="ring r2"></div>
         <div class="breath-core" id="modalCore"></div>
         <div class="breath-label">
           <div class="breath-word" id="modalPhase">Prepárate</div>
-          <div class="breath-tick">4 – 7 – 8</div>
+          <div class="breath-count" id="modalCount"></div>
+          <div class="breath-tick" id="modalTick">4 – 7 – 8</div>
         </div>
       </div>
       <div class="modal-cycles">Ciclos completados: <span id="modalCycleCount">0</span></div>
@@ -896,10 +1116,197 @@
     const c = document.createElement('div');
     c.className = 'candle' + (i % 3 === 0 ? ' down' : '');
     c.style.height = h + 'px';
-    c.style.animation = `breathe 19s ease-in-out infinite`;
-    c.style.animationDelay = (i * -0.4) + 's';
     row.appendChild(c);
   });
+
+  // ---- BREATH STATES — one pattern per emotional / market state -----------
+  const BREATH_STATES = {
+    panico: {
+      label: 'Pánico / Estrés',
+      symptom: 'Tu token cae un 20% y querés vender en pérdidas por miedo.',
+      result: 'Apaga la alarma del cuerpo y te calma.',
+      patternLabel: '4 – 7 – 8',
+      keyframe: 'breathe-panico',
+      total: 19,
+      phases: [
+        { name: 'Inhala', seconds: 4 },
+        { name: 'Sostén', seconds: 7 },
+        { name: 'Exhala', seconds: 8 }
+      ]
+    },
+    dispersion: {
+      label: 'Dispersión / Cansancio',
+      symptom: 'Tenés que analizar gráficos o programar y estás bloqueado.',
+      result: 'Te activa y enciende la creatividad.',
+      patternLabel: '3 – 6 – 9',
+      keyframe: 'breathe-dispersion',
+      total: 18,
+      phases: [
+        { name: 'Inhala', seconds: 3 },
+        { name: 'Sostén', seconds: 6 },
+        { name: 'Exhala', seconds: 9 }
+      ]
+    },
+    euforia: {
+      label: 'Euforia / Impulsividad',
+      symptom: 'Un token sube un 50% y sentís FOMO de comprar ya mismo.',
+      result: 'Te devuelve al centro y elimina la impulsividad.',
+      patternLabel: 'Cuadrado 4-4-4-4',
+      keyframe: 'breathe-euforia',
+      total: 16,
+      phases: [
+        { name: 'Inhala', seconds: 4 },
+        { name: 'Sostén', seconds: 4 },
+        { name: 'Exhala', seconds: 4 },
+        { name: 'Sostén', seconds: 4 }
+      ]
+    }
+  };
+  const MOOD_ORDER = ['panico', 'dispersion', 'euforia'];
+  const MOOD_COLORS = { panico: '#C97B84', dispersion: '#8CA891', euforia: '#D4A857' };
+  function moodColor(key){ return MOOD_COLORS[key]; }
+  let currentMood = 'panico';
+
+  // universal phase colors — the same across all 3 patterns, so the color itself
+  // becomes a learned cue: verde = inhalá, dorado = sostené, rosa = exhalá.
+  const PHASE_COLORS = { 'Inhala': '#8CA891', 'Sostén': '#D4A857', 'Exhala': '#C97B84' };
+
+  // drives a live per-second countdown through a pattern's phases, painting
+  // the phase name + number + arc color every tick. Shared by the hero (auto-loop)
+  // and the modal (start/pause + cycle counter via onCycle).
+  function makePhaseWalker({ phaseEl, countEl, arcEl, onCycle }){
+    let mood = 'panico';
+    let phaseIdx = 0;
+    let count = 1; // counts UP each second: 1, 2, 3... up to the phase's duration
+    let intervalId = null;
+
+    function paint(){
+      const phase = BREATH_STATES[mood].phases[phaseIdx];
+      const color = PHASE_COLORS[phase.name] || moodColor(mood);
+      phaseEl.textContent = phase.name;
+      phaseEl.style.color = color;
+      if (countEl) {
+        countEl.textContent = count;
+        countEl.style.color = color;
+        countEl.classList.remove('count-tick');
+        void countEl.offsetWidth; // restart the pulse animation on every tick
+        countEl.classList.add('count-tick');
+      }
+      if (arcEl) arcEl.style.stroke = color;
+    }
+
+    return {
+      setMood(key){
+        mood = key;
+        phaseIdx = 0;
+        count = 1;
+      },
+      start(){
+        if (intervalId) clearInterval(intervalId);
+        paint();
+        intervalId = setInterval(() => {
+          const phase = BREATH_STATES[mood].phases[phaseIdx];
+          if (count >= phase.seconds) {
+            phaseIdx++;
+            if (phaseIdx >= BREATH_STATES[mood].phases.length) {
+              phaseIdx = 0;
+              if (onCycle) onCycle();
+            }
+            count = 1;
+          } else {
+            count++;
+          }
+          paint();
+        }, 1000);
+      },
+      stop(){
+        clearInterval(intervalId);
+        intervalId = null;
+      },
+      isRunning(){ return intervalId !== null; }
+    };
+  }
+
+  // hero widget elements
+  const heroCore = document.getElementById('heroCore');
+  const heroArc = document.getElementById('heroArc');
+  const heroWord = document.getElementById('heroWord');
+  const heroCount = document.getElementById('heroCount');
+  const heroTick = document.getElementById('heroTick');
+  const heroMoodDetail = document.getElementById('heroMoodDetail');
+  const heroMoodSymptom = document.getElementById('heroMoodSymptom');
+  const heroMoodResult = document.getElementById('heroMoodResult');
+  const heroMoodBtns = document.querySelectorAll('#heroMoodPicker .mood-btn');
+  const heroWalker = makePhaseWalker({ phaseEl: heroWord, countEl: heroCount, arcEl: heroArc });
+
+  function applyHeroMood(key){
+    const state = BREATH_STATES[key];
+    currentMood = key;
+
+    heroCore.style.animation = `${state.keyframe} ${state.total}s ease-in-out infinite`;
+    heroArc.style.animation = `arc-fill ${state.total}s linear infinite`;
+    heroWalker.setMood(key);
+    heroWalker.start(); // resyncs the per-second countdown (and the arc's phase color) with the fresh CSS pulse
+
+    heroTick.textContent = state.patternLabel;
+
+    heroMoodDetail.dataset.mood = key;
+    heroMoodSymptom.textContent = state.symptom;
+    heroMoodResult.textContent = '→ ' + state.result;
+    heroMoodDetail.classList.remove('mood-fade');
+    void heroMoodDetail.offsetWidth; // restart the fade-in animation
+    heroMoodDetail.classList.add('mood-fade');
+
+    heroMoodBtns.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.mood === key ? 'true' : 'false'));
+
+    // resync the candle strip's pulse to the new cycle length
+    row.querySelectorAll('.candle').forEach((c, i) => {
+      c.style.animation = `${state.keyframe} ${state.total}s ease-in-out infinite`;
+      c.style.animationDelay = (i * (-state.total / 12)) + 's';
+    });
+
+    highlightTableRow(key);
+  }
+  heroMoodBtns.forEach(btn => {
+    btn.addEventListener('click', () => applyHeroMood(btn.dataset.mood));
+  });
+
+  // guide table — built from BREATH_STATES so it never drifts out of sync
+  const moodTableBody = document.querySelector('#moodTable tbody');
+  MOOD_ORDER.forEach(key => {
+    const state = BREATH_STATES[key];
+    const tr = document.createElement('tr');
+    tr.dataset.mood = key;
+    tr.innerHTML =
+      `<td><span class="row-dot"></span>${state.label}</td>` +
+      `<td>${state.symptom}</td>` +
+      `<td class="row-pattern">${state.patternLabel}</td>` +
+      `<td>${state.result}</td>` +
+      `<td><button class="row-select" type="button">Elegir</button></td>`;
+    moodTableBody.appendChild(tr);
+  });
+  function highlightTableRow(key){
+    moodTableBody.querySelectorAll('tr').forEach(tr => {
+      tr.style.background = tr.dataset.mood === key ? 'rgba(242,237,228,0.04)' : '';
+    });
+  }
+  moodTableBody.addEventListener('click', (e) => {
+    const btn = e.target.closest('.row-select');
+    if (!btn) return;
+    const tr = btn.closest('tr[data-mood]');
+    if (!tr) return;
+    applyHeroMood(tr.dataset.mood);
+    document.getElementById('heroPractice').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  const moodTableToggle = document.getElementById('moodTableToggle');
+  const moodTableWrap = document.getElementById('moodTableWrap');
+  moodTableToggle.addEventListener('click', () => {
+    const open = moodTableWrap.classList.toggle('open');
+    moodTableToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  applyHeroMood('panico');
 
   // scroll progress bar
   const progressBar = document.getElementById('progressBar');
@@ -1009,24 +1416,88 @@
   const gateName = document.getElementById('gateName');
   const gateError = document.getElementById('gateError');
   const gateSubmit = document.getElementById('gateSubmit');
+  const gateSubtitle = document.getElementById('gateSubtitle');
+  const gateLead = document.getElementById('gateLead');
   const modalPhase = document.getElementById('modalPhase');
+  const modalCount = document.getElementById('modalCount');
   const modalCore = document.getElementById('modalCore');
+  const modalArc = document.getElementById('modalArc');
+  const modalTick = document.getElementById('modalTick');
   const modalStart = document.getElementById('modalStart');
   const modalStop = document.getElementById('modalStop');
   const modalCycleCount = document.getElementById('modalCycleCount');
+  const modalMoodBtns = document.querySelectorAll('#modalMoodPicker .mood-btn');
+  let modalMood = 'panico';
+  let cycleCount = 0;
+  const modalWalker = makePhaseWalker({
+    phaseEl: modalPhase,
+    countEl: modalCount,
+    arcEl: modalArc,
+    onCycle: () => { cycleCount++; modalCycleCount.textContent = cycleCount; }
+  });
 
   const LEAD_ENDPOINT = 'https://cryptoyogui.com/api/lead';
-  let running = false, cycleCount = 0, timerIds = [], lastFocused = null;
+  const YOGUITRADER_URL = 'https://trader.cryptoyogui.com';
+  let lastFocused = null;
+  let modalPurpose = 'practice'; // 'practice' | 'yoguitrader' — which flow the gate leads into
+
+  const GATE_COPY = {
+    practice: {
+      subtitle: 'Dejanos tus datos',
+      lead: 'Así podemos avisarte cuando abra el Portafolio consciente y la Comunidad, y acompañarte en tu práctica. Te lo pedimos una sola vez.',
+      submit: 'Continuar a la práctica',
+      submitBusy: 'Guardando...',
+    },
+    yoguitrader: {
+      subtitle: 'Dejanos tus datos para abrir YoguiTrader',
+      lead: 'Así podemos avisarte de mejoras a la calculadora y acompañarte si tenés dudas. Te lo pedimos una sola vez — después la abrimos en una pestaña nueva.',
+      submit: 'Continuar a YoguiTrader',
+      submitBusy: 'Guardando...',
+    },
+  };
 
   function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+  function applyGateCopy(){
+    const copy = GATE_COPY[modalPurpose];
+    gateSubtitle.textContent = copy.subtitle;
+    gateLead.textContent = copy.lead;
+    gateSubmit.textContent = copy.submit;
+  }
+
+  function proceedAfterGate(preOpenedTab){
+    if (modalPurpose === 'yoguitrader') {
+      closeModal();
+      // if we already have a tab opened synchronously at click-time, just navigate it —
+      // calling window.open() fresh here (after an awaited fetch) risks the browser's
+      // popup blocker, since user-activation can expire during the async gap.
+      if (preOpenedTab && !preOpenedTab.closed) {
+        preOpenedTab.location.href = YOGUITRADER_URL;
+      } else {
+        window.open(YOGUITRADER_URL, '_blank', 'noopener');
+      }
+    } else {
+      showPracticeView();
+    }
+  }
 
   function showPracticeView(){
     gateView.hidden = true;
     practiceView.hidden = false;
     modalEl.setAttribute('aria-labelledby', 'practiceTitle');
-    resetPracticeState();
+    applyModalMood(currentMood); // inherit whichever state was chosen on the page
     setTimeout(() => modalStart.focus(), 50);
   }
+
+  function applyModalMood(key){
+    modalMood = key;
+    modalTick.textContent = BREATH_STATES[key].patternLabel;
+    modalMoodBtns.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.mood === key ? 'true' : 'false'));
+    resetPracticeState();
+  }
+  modalMoodBtns.forEach(btn => {
+    btn.addEventListener('click', () => applyModalMood(btn.dataset.mood));
+  });
 
   function showGateView(){
     gateView.hidden = false;
@@ -1055,9 +1526,17 @@
     }
     gateError.textContent = '';
     gateSubmit.disabled = true;
-    gateSubmit.textContent = 'Guardando...';
+    gateSubmit.textContent = GATE_COPY[modalPurpose].submitBusy;
 
-    const payload = { nombre, email, celular, origen: location.pathname };
+    // open the destination tab NOW, synchronously inside this click/submit gesture —
+    // browsers can block window.open() once it happens after an awaited fetch below,
+    // since user-activation expires during the async gap.
+    let preOpenedTab = null;
+    if (modalPurpose === 'yoguitrader') {
+      preOpenedTab = window.open('', '_blank', 'noopener');
+    }
+
+    const payload = { nombre, email, celular, origen: location.pathname, motivo: modalPurpose };
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 4000);
 
@@ -1072,78 +1551,68 @@
       clearTimeout(timeout);
       try { sessionStorage.setItem('cyLeadCaptured', '1'); } catch (e) {}
       gateSubmit.disabled = false;
-      gateSubmit.textContent = 'Continuar a la práctica';
-      showPracticeView();
+      gateSubmit.textContent = GATE_COPY[modalPurpose].submit;
+      proceedAfterGate(preOpenedTab);
     });
   });
 
-  function clearTimers(){ timerIds.forEach(clearTimeout); timerIds = []; }
-
-  function runCycle(){
-    if (!running) return;
-    modalPhase.textContent = 'Inhala';
-    timerIds.push(setTimeout(() => {
-      if (!running) return;
-      modalPhase.textContent = 'Sostén';
-      timerIds.push(setTimeout(() => {
-        if (!running) return;
-        modalPhase.textContent = 'Exhala';
-        timerIds.push(setTimeout(() => {
-          if (!running) return;
-          cycleCount++;
-          modalCycleCount.textContent = cycleCount;
-          runCycle();
-        }, 8000));
-      }, 7000));
-    }, 4000));
-  }
-
   function startBreathing(){
-    running = true;
     modalStart.hidden = true;
     modalStop.hidden = false;
     modalCore.style.animationPlayState = 'running';
-    runCycle();
+    modalArc.style.animationPlayState = 'running';
+    modalWalker.start(); // paints the first phase + countdown immediately, then ticks every second
   }
   function pauseBreathing(){
-    running = false;
-    clearTimers();
+    modalWalker.stop();
     modalStart.hidden = false;
     modalStop.hidden = true;
     modalPhase.textContent = 'En pausa';
+    modalPhase.style.color = '';
+    modalCount.textContent = '';
     modalCore.style.animationPlayState = 'paused';
+    modalArc.style.animationPlayState = 'paused';
   }
   modalStart.addEventListener('click', startBreathing);
   modalStop.addEventListener('click', pauseBreathing);
 
   function resetPracticeState(){
-    running = false;
-    clearTimers();
+    modalWalker.stop();
+    modalWalker.setMood(modalMood);
     modalPhase.textContent = 'Prepárate';
+    modalPhase.style.color = '';
+    modalCount.textContent = '';
     cycleCount = 0;
     modalCycleCount.textContent = '0';
     modalStart.hidden = false;
     modalStop.hidden = true;
+    const state = BREATH_STATES[modalMood];
+    modalCore.style.animation = `${state.keyframe} ${state.total}s ease-in-out infinite`;
     modalCore.style.animationPlayState = 'paused';
+    modalArc.style.animation = `arc-fill ${state.total}s linear infinite`;
+    modalArc.style.animationPlayState = 'paused';
+    modalArc.style.stroke = moodColor(modalMood);
   }
 
   function openModal(triggerEl){
     lastFocused = triggerEl || document.activeElement;
+    modalPurpose = (triggerEl && triggerEl.dataset.openModal === 'yoguitrader') ? 'yoguitrader' : 'practice';
+    applyGateCopy();
     modalBackdrop.classList.add('open');
     closeMenu();
     let alreadyCaptured = false;
     try { alreadyCaptured = sessionStorage.getItem('cyLeadCaptured') === '1'; } catch (e) {}
     if (alreadyCaptured) {
-      showPracticeView();
+      proceedAfterGate();
     } else {
       showGateView();
     }
   }
   function closeModal(){
-    running = false;
-    clearTimers();
+    modalWalker.stop();
     modalBackdrop.classList.remove('open');
     modalCore.style.animationPlayState = 'paused';
+    modalArc.style.animationPlayState = 'paused';
     if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   }
   document.querySelectorAll('[data-open-modal]').forEach(el => {
